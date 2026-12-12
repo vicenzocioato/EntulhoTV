@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+<div id="body">
+    <header>
+        <section>
+            <a href="filmes.html">
+                <div class="hover-underline">Filmes</div>
+            </a>
+            <a href="minhaLista.html">
+                <div class="hover-underline">Minha lista</div>
+            </a>
+        </section>
+        <section id="perfil">
+            <div id="nome">Seu Nome</div>
+            <div id="menu">
+                <div id="exit"><i class="fa-solid fa-x"></i></div>
+                <div>Dados de usuário<i class="fa-solid fa-pen-to-square" id="edit"></i></div>
+                <div id="logout"><i class="fa-solid fa-door-open"></i></div>
+            </div>
+        </section>
+    </header>
+
+    <form method="post" action="player.php" id="pesquisa">
+        <input type="text" name="id" placeholder="pesquise pelo Id do IMDB..." class="search">
+        <button type="submit" class="search"><i class="fa-solid fa-magnifying-glass" class="search"></i> </button>
+    </form>
+
+    <script src="script3.js"></script>
+</div>
+</body>
+
+</html>

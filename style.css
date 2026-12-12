@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --fundo: #0a1226;
+    --noite: #12244f;
+    --breu: #000;
+    --lampada: #f2b134;
+    --papel: #eef1f6;
+    --tinta: #0d1630;
+    --tinta-suave: #5a6277;
+    --link: #2a6f9e;
+    --erro: #e74c3c;
+    --furo: 12px;      /* raio do recorte lateral do ingresso */
+    --picote: 3.5rem;  /* altura da aba superior do ingresso */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--fundo);
+    font-family: "Montserrat", system-ui, sans-serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+#logger {
+    width: 100%;
+}
+
+/* ---------- Marca ---------- */
+
+#container {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+#container::before {
+    content: "EntulhoTV";
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1;
+    color: var(--lampada);
+    text-shadow: 0 0 28px rgba(242, 177, 52, .45);
+}
+
+.logo {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+}
+
+/* ---------- Formulário em formato de ingresso ---------- */
+
+form {
+    position: relative;
+    width: 100%;
+    background: var(--papel);
+    color: var(--tinta);
+
+    padding: calc(var(--picote) + 1.75rem) 2rem 2rem;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+
+    /* recortes semicirculares nas laterais, na linha do picote */
+    -webkit-mask:
+        radial-gradient(circle at 0 var(--picote), #0000 var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% var(--picote), #0000 var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(circle at 0 var(--picote), #0000 var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% var(--picote), #0000 var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat;
+}
+
+/* fileira de lâmpadas de marquise na aba */
+form::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--picote) / 2 - 5px);
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 10px;
+    background: radial-gradient(circle, var(--lampada) 3px, transparent 3.5px) center / 20px 10px repeat-x;
+}
+
+/* linha tracejada do picote */
+form::after {
+    content: "";
+    position: absolute;
+    top: var(--picote);
+    left: calc(var(--furo) + .75rem);
+    right: calc(var(--furo) + .75rem);
+    border-top: 2px dashed #b8bfce;
+}
+
+.inputs {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+
+    border-bottom: 2px solid var(--tinta);
+    padding: .6rem 0;
+    margin-bottom: 1.25rem;
+    transition: border-color .2s;
+}
+
+.inputs:focus-within {
+    border-bottom-color: var(--link);
+    box-shadow: 0 2px 0 var(--link);
+}
+
+.inputs i {
+    font-size: 1rem;
+    color: var(--tinta);
+}
+
+input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--tinta);
+}
+
+input::placeholder {
+    color: var(--tinta-suave);
+}
+
+input:focus {
+    outline: none;
+}
+
+#toggleSenha {
+    cursor: pointer;
+}
+
+/* ---------- Botão e links ---------- */
+
+#log {
+    margin-top: 1rem;
+    padding: .95rem;
+
+    border: none;
+    border-radius: 10px;
+    background: var(--tinta);
+    color: white;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .1s;
+}
+
+#log:hover {
+    background: var(--lampada);
+    color: var(--tinta);
+}
+
+#log:active {
+    transform: scale(.97);
+}
+
+#log:focus-visible,
+form a:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+}
+
+form a {
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.func {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: .95rem;
+    color: var(--tinta-suave);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.func:hover {
+    color: var(--link);
+}
+
+#link {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--link);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+#link:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Aviso de erro ---------- */
+
+.error {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(90%, 420px);
+    height: fit-content;
+    background: #1b1b1f;
+    color: white;
+    text-align: center;
+    line-height: 1.4;
+
+    padding: 2.5rem 2rem 1.75rem;
+    border-radius: 12px;
+    border: 2px solid var(--erro);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .55);
+    z-index: 9999;
+    animation: aparece .18s ease-out;
+}
+
+.error img {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: auto;
+}
+
+#txtErro {
+    font-size: 1rem;
+}
+
+@keyframes aparece {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsivo e acessibilidade ---------- */
+
+@media (max-width: 600px) {
+    :root { --picote: 3rem; }
+
+    form {
+        padding: calc(var(--picote) + 1.5rem) 1.5rem 1.5rem;
+    }
+
+    .logo {
+        max-width: 250px;
+    }
+
+    input,
+    #log {
+        font-size: .95rem;
+    }
+
+    .error {
+        padding: 2.25rem 1.5rem 1.5rem;
+        font-size: .9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

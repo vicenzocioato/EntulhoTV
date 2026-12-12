@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --fundo: #0a1226;
+    --noite: #12244f;
+    --breu: #000;
+    --lampada: #f2b134;
+    --tinta: #0d1630;
+    --superficie: #0f1b3d;
+    --borda: rgba(255, 255, 255, .12);
+    --texto-suave: #b4bdd3;
+    --erro: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--fundo);
+    font-family: "Montserrat", system-ui, sans-serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: white;
+    scrollbar-color: var(--lampada) #000;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--lampada);
+    outline-offset: 3px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 2rem;
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
+    background: rgba(8, 14, 34, .82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+}
+
+header::before {
+    content: "EntulhoTV";
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--lampada);
+    text-shadow: 0 0 20px rgba(242, 177, 52, .4);
+}
+
+header section {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.hover-underline {
+    position: relative;
+    display: inline-block;
+    padding: .25rem 0;
+    font-size: 1rem;
+}
+
+.hover-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--lampada);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform .25s ease-out;
+}
+
+.hover-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* ---------- Perfil e menu do usuário ---------- */
+
+#perfil {
+    position: relative;
+    margin-left: auto;
+}
+
+#nome {
+    cursor: pointer;
+    padding: .4rem .9rem;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    font-size: .95rem;
+    transition: border-color .2s, color .2s;
+}
+
+#nome:hover {
+    border-color: var(--lampada);
+    color: var(--lampada);
+}
+
+#menu {
+    visibility: hidden;
+    position: absolute;
+    top: calc(100% + .6rem);
+    right: 0;
+    z-index: 1000;
+    width: 230px;
+    padding: 2.4rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+    font-size: .95rem;
+}
+
+#menu > div {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+#menu > #exit {
+    position: absolute;
+    top: .7rem;
+    right: .9rem;
+    cursor: pointer;
+    color: var(--texto-suave);
+}
+
+#menu > #logout {
+    cursor: pointer;
+    padding-top: .9rem;
+    border-top: 1px dashed var(--borda);
+    color: var(--texto-suave);
+}
+
+#exit:hover,
+#logout:hover,
+#edit:hover {
+    color: var(--lampada);
+}
+
+#edit {
+    cursor: pointer;
+}
+
+/* ---------- Campos e botões ---------- */
+
+input,
+textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: white;
+    background: rgba(0, 0, 0, .35);
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+    padding: .8rem 1rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--texto-suave);
+}
+
+input:hover,
+input:focus,
+textarea:hover,
+textarea:focus {
+    outline: none;
+    border-color: var(--lampada);
+    box-shadow: 0 0 0 3px rgba(242, 177, 52, .22);
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--tinta);
+    background: var(--lampada);
+    border: 2px solid var(--lampada);
+    border-radius: 10px;
+    padding: .8rem 1.2rem;
+    transition: background .2s, transform .1s;
+}
+
+button:hover {
+    background: #ffc65a;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* ---------- Página Filmes: busca ---------- */
+
+#body {
+    min-height: calc(100dvh - 4.5rem);
+}
+
+#pesquisa {
+    width: min(680px, 92%);
+    margin: clamp(3rem, 18dvh, 9rem) auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#pesquisa::before {
+    content: "O que vamos assistir hoje?";
+    width: 100%;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+}
+
+#pesquisa input {
+    flex: 1;
+    min-width: 0;
+    padding: 1.1rem 1.5rem;
+    border-radius: 999px 0 0 999px;
+    border-right: none;
+}
+
+#pesquisa button {
+    padding: 1.1rem 1.6rem;
+    border-radius: 0 999px 999px 0;
+}
+
+/* ---------- Minha lista ---------- */
+
+#painel {
+    width: min(720px, 92%);
+    height: 72dvh;
+    margin: 2rem auto 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+#painel > * {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.item {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed var(--borda);
+    transition: background .2s;
+}
+
+.item:hover {
+    background: rgba(242, 177, 52, .08);
+}
+
+#add {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    width: 4rem;
+    height: 4rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: var(--tinta);
+    background: var(--lampada);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5), 0 0 24px rgba(242, 177, 52, .35);
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+#add:hover {
+    background: #ffc65a;
+    transform: scale(1.08);
+}
+
+#add i {
+    cursor: pointer;
+}
+
+/* ---------- Modal ---------- */
+
+.modal-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, .6);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.modal-caixa {
+    width: 90%;
+    max-width: 380px;
+    padding: 1.75rem;
+    text-align: center;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--lampada);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    background: transparent;
+}
+
+.modal-form input,
+#novo,
+.novo,
+.errado {
+    width: 100%;
+    margin: 0;
+}
+
+.modal-form input {
+    background: rgba(0, 0, 0, .5);
+}
+
+.errado,
+.errado:hover,
+.errado:focus {
+    border-color: var(--erro);
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, .22);
+}
+
+.modal-form button {
+    width: 100%;
+}
+
+.menu {
+    padding: .75rem 1rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+/* ---------- Player e comentários ---------- */
+
+#player {
+    display: flex;
+    flex-direction: column;
+}
+
+#video-player {
+    width: min(1100px, 94%);
+    margin: 1.5rem auto 0;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--borda), 0 24px 60px rgba(0, 0, 0, .6);
+}
+
+#abaCmm {
+    width: min(1100px, 94%);
+    margin: 2rem auto 3rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+#abaCmm > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+}
+
+#comentarios {
+    display: flex;
+    align-items: stretch;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 5rem;
+    resize: vertical;
+    border-radius: 10px 0 0 10px;
+}
+
+#cmmSubmit {
+    width: auto;
+    padding: 0 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--tinta);
+    background: var(--lampada);
+    border-color: var(--lampada);
+    border-radius: 0 10px 10px 0;
+}
+
+#cmmSubmit:hover {
+    background: #ffc65a;
+}
+
+#rootCmm {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+#rootCmm > * {
+    padding: .9rem 0;
+    border-top: 1px dashed var(--borda);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Responsivo e acessibilidade ---------- */
+
+@media (max-width: 600px) {
+    header {
+        gap: .5rem 1rem;
+    }
+
+    header::before {
+        font-size: 1.35rem;
+    }
+
+    header section {
+        gap: 1.1rem;
+    }
+
+    #pesquisa input,
+    #pesquisa button {
+        padding-top: .95rem;
+        padding-bottom: .95rem;
+    }
+
+    #abaCmm {
+        padding: .9rem;
+    }
+
+    #cmmSubmit {
+        padding: 0 .9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
